@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"><title>Product</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="product-card">
+    <h3 th:text="${product.name}"></h3>
+    <p>₹ <span th:text="${product.price}"></span></p>
+    <img th:src="@{'/images/' + ${product.image}}" height="250" width="250"/>
+    <a th:href="@{'/addtocart/' + ${product.id}}">Add to Cart</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+</head>
+<body>
+<h2>Admin Dashboard</h2>
+<ul>
+    <li><a th:href="@{/home}">Add Product</a></li>
+    <li><a th:href="@{/products}">View All Products</a></li>
+</ul>
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Logout</button>
+</form>
+</body>
+</html>

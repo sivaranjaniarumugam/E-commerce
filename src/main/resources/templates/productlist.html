@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Products</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="product-container">
+
+    <div th:each="p : ${products}" class="product-card">
+        <h3 th:text="${p.name}"></h3>
+        <p>&#8377; <span th:text="${p.price}"></span></p>
+        <img th:src="@{'/images/' + ${p.image}}" height="250" width="250" alt="product image"/>
+        <br/>
+        <a th:href="@{'/product/' + ${p.id}}">View</a>
+        <a th:href="@{'/addtocart/' + ${p.id}}">Add to Cart</a>
+
+        <!-- Admin-only controls -->
+        <span th:if="${isAdmin}">
+            <a th:href="@{'/product/edit/' + ${p.id}}">Edit</a>
+            <form th:action="@{'/product/delete/' + ${p.id}}" method="post"
+                  style="display:inline"
+                  onsubmit="return confirm('Delete this product?');">
+                <button type="submit">Delete</button>
+            </form>
+        </span>
+    </div>
+
+</div>
+</body>
+</html>
